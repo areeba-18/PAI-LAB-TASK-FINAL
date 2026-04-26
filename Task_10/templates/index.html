@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taste Palace - Restaurant Bot</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>
+            <i class="fas fa-utensils"></i>
+            Taste Palace
+          </h2>
+          <p class="subtitle">Restaurant Bot Assistant</p>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <h4>Quick Actions</h4>
+            <button class="nav-btn" onclick="quickAction('menu')">
+              <i class="fas fa-list"></i> View Menu
+            </button>
+            <button class="nav-btn" onclick="quickAction('reservation')">
+              <i class="fas fa-calendar"></i> Book Table
+            </button>
+            <button class="nav-btn" onclick="quickAction('order')">
+              <i class="fas fa-box"></i> Track Order
+            </button>
+            <button class="nav-btn" onclick="quickAction('help')">
+              <i class="fas fa-question-circle"></i> Help
+            </button>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="restaurant-info">
+            <p><strong>Restaurant Hours</strong></p>
+            <p>Mon-Thu: 11am - 11pm</p>
+            <p>Fri-Sat: 11am - 12am</p>
+            <p>Sun: 11am - 10pm</p>
+          </div>
+          <div class="contact-info">
+            <p><strong>Contact</strong></p>
+            <p>📞 (021) 111-222-333</p>
+            <p>📧 info@tastepalace.com</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Area -->
+      <main class="chat-container">
+        <!-- Header -->
+        <header class="chat-header">
+          <div class="header-left">
+            <h1>Chat with Our Bot</h1>
+            <p>Get menu info, make reservations, track orders</p>
+          </div>
+          <button class="clear-btn" onclick="clearChat()">
+            <i class="fas fa-trash"></i> Clear Chat
+          </button>
+        </header>
+
+        <!-- Chat Messages Area -->
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot-message">
+            <div class="message-content">
+              <p>👋 Assalam-o-Alaikum! Welcome to Taste Palace Restaurant.</p>
+              <p>
+                I'm here to help you with menus, reservations, and order
+                tracking.
+              </p>
+              <p>
+                Type <strong>'menu'</strong> to see our dishes, or click 'Help'
+                to learn more!
+              </p>
+            </div>
+            <span class="message-time">now</span>
+          </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+          <form class="input-form" onsubmit="sendMessage(event)">
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="messageInput"
+                class="message-input"
+                placeholder="Type your message here..."
+                autocomplete="off"
+              />
+              <button type="submit" class="send-btn">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+          <div class="input-suggestions">
+            <span onclick="suggestAction('Show me the menu')">📋 Menu</span>
+            <span onclick="suggestAction('I want to make a reservation')"
+              >🍽️ Reservation</span
+            >
+            <span onclick="suggestAction('Track order ORD001')"
+              >📦 Track Order</span
+            >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Menu Modal -->
+    <div id="menuModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('menuModal')">&times;</span>
+        <h2>📋 Our Menu</h2>
+        <div id="menuContent" class="menu-grid"></div>
+      </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="resModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('resModal')">&times;</span>
+        <h2>📞 Make a Reservation</h2>
+        <form class="reservation-form" onsubmit="submitReservation(event)">
+          <input type="text" placeholder="Your Name" required />
+          <input type="date" required />
+          <input type="time" required />
+          <input
+            type="number"
+            placeholder="Number of Guests"
+            min="1"
+            max="10"
+            required
+          />
+          <button type="submit" class="btn-primary">Book Table</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

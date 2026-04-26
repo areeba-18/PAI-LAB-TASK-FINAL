@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mazedaar Joke App - ہنسی کے لیے تیار ہو جاؤ</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>😂 Mazedaar Jokes</h1>
+        <p class="sub">Roz Naye Jokes - Har Pal Hansne Ka Mauqa</p>
+
+        <div class="jk_box" id="jkBox">
+          <p class="jk_txt" id="jkTxt">Joke deekhne ke liye click kar...</p>
+          <span class="badge" id="typBadge">Loading...</span>
+        </div>
+
+        <button class="btn btn-primary" id="jkBtn" onclick="getJoke()">
+          Nayi Joke Suno 😆
+        </button>
+        <button class="btn btn-secondary" id="cpBtn" onclick="copyJoke()">
+          Copy Karo 📋
+        </button>
+
+        <div class="loader" id="ldr" style="display: none"></div>
+        <p class="msg" id="msg"></p>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
